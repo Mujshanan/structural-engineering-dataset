@@ -1,0 +1,6 @@
+mapping_id,source_or_method_id,derived_requirement,cal_check_id,check_type,evidence_required,failure_disposition,approval_status,notes
+MAP-001,LIT-BIM-001,Required IFC properties are present and conform to agreed IDS,To be assigned,Information validation,IFC file IDS file validator version and report,FAIL or ABSTAIN,DRAFT,Does not prove structural adequacy
+MAP-002,LIT-BIM-002,IFC file conforms to declared schema and exchange version,To be assigned,Schema validation,IFC file schema identifier validation report,FAIL or ABSTAIN,DRAFT,Schema conformance is not engineering verification
+MAP-003,MTH-STR-001,Structural model inputs and analysis settings are reviewable,To be assigned,Engineering review,Model hash input manifest solver version and review record,ABSTAIN if required evidence is absent,DRAFT,Exact checks depend on solver and analysis type
+MAP-004,MTH-QA-001,Independent checking scope and comment closure are recorded,To be assigned,Process assurance,Checker identity scope comments dispositions and approval,ABSTAIN if sign-off is missing,DRAFT,Process record is separate from solver correctness
+MAP-005,MTH-BIM-001,Model information requirements are evaluated against declared IDS,To be assigned,Automated validation,IFC and IDS hashes validation output and software version,FAIL or ABSTAIN,DRAFT,Record false positives and unsupported requirements

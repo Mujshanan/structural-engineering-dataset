@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/design_basis.schema.json",
+  "title": "Structural Project Design Basis Record",
+  "description": "Draft metadata contract; validates record structure, not engineering adequacy or code compliance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "revision", "status", "jurisdiction", "authority_having_jurisdiction", "code_register", "units", "approval"],
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "string", "minLength": 1},
+    "status": {"enum": ["DRAFT", "FOR_REVIEW", "APPROVED", "SUPERSEDED"]},
+    "jurisdiction": {"type": "string", "minLength": 1},
+    "authority_having_jurisdiction": {"type": "string", "minLength": 1},
+    "site_location": {"type": ["string", "null"]},
+    "code_register": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["topic", "document", "edition", "adoption_status", "source_reference"],
+        "properties": {
+          "topic": {"type": "string", "minLength": 1},
+          "document": {"type": "string", "minLength": 1},
+          "edition": {"type": "string", "minLength": 1},
+          "amendments": {"type": "array", "items": {"type": "string"}},
+          "adoption_status": {"enum": ["CONFIRMED", "PROVISIONAL", "NOT_CONFIRMED"]},
+          "source_reference": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "units": {
+      "type": "object", "additionalProperties": false,
+      "required": ["length", "force", "stress"],
+      "properties": {
+        "length": {"type": "string", "minLength": 1},
+        "force": {"type": "string", "minLength": 1},
+        "stress": {"type": "string", "minLength": 1},
+        "mass": {"type": ["string", "null"]},
+        "temperature": {"type": ["string", "null"]}
+      }
+    },
+    "materials": {"type": "object"},
+    "hazards": {"type": "object"},
+    "analysis_basis": {"type": "object"},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "open_items": {"type": "array", "items": {"type": "string"}},
+    "approval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["technical_authority", "approved", "evidence_reference"],
+      "properties": {
+        "technical_authority": {"type": "string", "minLength": 1},
+        "approved": {"type": "boolean"},
+        "approval_date": {"type": ["string", "null"], "format": "date"},
+        "evidence_reference": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

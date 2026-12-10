@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/literature-record.schema.json",
+  "title": "Engineering Literature Record",
+  "description": "Metadata contract for a technical source used by an engineering office. Replace the example schema identifier with the repository's canonical schema URI before publishing as a stable API.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "literature_id",
+    "title",
+    "publisher",
+    "source_type",
+    "discipline",
+    "status",
+    "rights_status"
+  ],
+  "properties": {
+    "literature_id": { "type": "string", "pattern": "^LIT-[A-Z0-9-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "publisher": { "type": "string", "minLength": 1 },
+    "authors": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "source_type": {
+      "type": "string",
+      "enum": ["CODE_STANDARD", "PROFESSIONAL_GUIDANCE", "TECHNICAL_MANUAL", "RESEARCH", "CASE_STUDY", "BENCHMARK", "BIM_SPECIFICATION"]
+    },
+    "discipline": { "type": "string", "minLength": 1 },
+    "topic": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "jurisdiction": { "type": ["string", "null"] },
+    "edition_or_year": { "type": ["string", "null"] },
+    "publication_date": { "type": ["string", "null"], "format": "date" },
+    "official_url": { "type": ["string", "null"], "format": "uri" },
+    "access_date": { "type": ["string", "null"], "format": "date" },
+    "rights_status": {
+      "type": "string",
+      "enum": ["OPEN_LICENSE", "PUBLIC_DOMAIN", "LICENSED_ACCESS", "PERMISSION_REQUIRED", "LINK_ONLY", "UNKNOWN"]
+    },
+    "licence_name": { "type": ["string", "null"] },
+    "local_copy_location": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": ["DISCOVERED", "SCREENED", "EXTRACTED", "TECHNICALLY_REVIEWED", "APPROVED_FOR_USE", "REJECTED", "SUPERSEDED", "WITHDRAWN"]
+    },
+    "review_owner": { "type": ["string", "null"] },
+    "clause_page_references": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "derived_method_ids": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "derived_procedure_ids": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "notes": { "type": ["string", "null"] }
+  }
+}

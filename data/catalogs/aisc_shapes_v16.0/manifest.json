@@ -6,7 +6,9 @@
   "source": {
     "official_landing_page": "https://www.aisc.org/aisc/publications/steel-construction-manual/shapes-database-v160/",
     "expected_format": "Excel workbook (.xlsx)",
-    "description": "Section dimensions and properties associated with the AISC Steel Construction Manual, 16th Edition."
+    "description": "Section dimensions and properties associated with the AISC Steel Construction Manual, 16th Edition.",
+    "canonical_artifact": "Original AISC Shapes Database v16.0 Excel workbook",
+    "repository_policy": "Workbook is not committed to this public repository pending written clarification of redistribution rights; retain in private/local storage."
   },
   "acquisition": {
     "status": "USER_PROVIDED_FILE_HASHED",
@@ -28,19 +30,8 @@
     "record_count": 289,
     "source_columns_available": 166,
     "export": {
-      "imperial_csv": {
-        "filename": "aisc_w_shapes_v16_imperial.csv",
-        "sha256": "b03378a145f110f023ceac9704c47eb842f006dc0da1333cf6fccf3fe29cf661",
-        "size_bytes": 71848
-      },
-      "imperial_json": {
-        "filename": "aisc_w_shapes_v16_imperial.json",
-        "sha256": "e8915155bdf566cc7eee914959396468b48e65dcde82a347ff32f166d0c2f94d"
-      },
-      "validation_report": {
-        "filename": "validation_report.json",
-        "sha256": "8915aae97b2adb7f013ad6fe17d2a46449e1e7267aafa2bc339bd1441fbdc077"
-      }
+      "policy": "No committed CSV/JSON source-of-truth exports. Any normalized records are generated locally/runtime from the hash-pinned workbook and treated as derived artifacts.",
+      "reader": "A deterministic Python workbook adapter is planned; it must verify the source SHA-256 and fail closed on ambiguous worksheet/header mappings."
     },
     "checks_completed": [
       "289 W-shape records extracted",
@@ -72,12 +63,14 @@
       "W44X230"
     ],
     "required_next_checks": [
-      "Document exact workbook sheet names and source-column mapping.",
-      "Compare all 289 W-shape records with the corresponding AISC Manual 16th Edition tables.",
+      "Obtain written AISC clarification for workbook and extracted-data redistribution, open-source use, and commercial Tessera use.",
+      "Inspect and document exact workbook sheet names and source-column mapping.",
+      "Implement a deterministic Python reader that verifies the source SHA-256 before parsing.",
+      "Reproduce all 289 reported W-shape records from the pinned workbook.",
       "Add automated tests for missing, duplicate, malformed, and unit-mismatched records.",
-      "Independently recompute selected geometric properties.",
-      "Bind all extracted records to the workbook SHA-256 above.",
-      "Assess AISC licensing and redistribution terms before committing extracted catalog data."
+      "Reproduce the six W44 regression comparisons and expand independent checks for the declared scope.",
+      "Independently recompute selected geometric properties and perform dimensional checks.",
+      "Keep generated CSV/JSON as local/runtime artifacts unless redistribution permission is confirmed."
     ]
   },
   "related_design_references": {
@@ -91,8 +84,8 @@
     }
   },
   "licensing": {
-    "redistribution_status": "NOT_ASSESSED",
-    "notes": "Do not assume the workbook or extracted data may be redistributed. Review AISC terms and applicable rights before committing catalog data."
+    "redistribution_status": "WRITTEN_CLARIFICATION_REQUIRED",
+    "notes": "Preliminary review of AISC's official Shapes Database page, copyright permissions page, and website terms does not establish permission to redistribute the workbook or derivative extracts. Keep the workbook and generated exports private/local until AISC confirms applicable rights in writing, including open-source and commercial Tessera use."
   },
   "promotion_policy": {
     "allowed_statuses": [

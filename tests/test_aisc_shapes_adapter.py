@@ -58,6 +58,18 @@ class AiscShapesAdapterTests(unittest.TestCase):
             self.assertEqual(catalog["property_definitions"]["P0"]["us_customary_source_column"], "E")
             self.assertEqual(catalog["property_definitions"]["P0"]["metric_source_column"], "CI")
 
+    def test_not_applicable_special_note_flag_is_preserved_as_null(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "sample.xlsx"
+            self.make_workbook(source)
+            from openpyxl import load_workbook
+
+            workbook = load_workbook(source)
+            workbook["Database v16.0"]["D2"] = "–"
+            workbook.save(source)
+            catalog = load_catalog(source)
+            self.assertIsNone(catalog["records"][0]["special_note_flag"])
+
     def test_output_files_and_manifest_are_written(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "sample.xlsx"

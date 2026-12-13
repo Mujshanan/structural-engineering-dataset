@@ -14,7 +14,7 @@ The adapter expects the `Database v16.0` worksheet with 166 columns:
 
 The metric group omits the `Type` and `T_F` fields. The adapter checks this header correspondence and fails closed if the workbook layout differs.
 
-Blank cells and source dash markers are represented as JSON null / empty CSV fields. Other source text and numeric values are retained. Every property is paired as `us_customary` and `metric`; the adapter does not convert units.
+Blank cells and source dash markers are represented as JSON null / empty CSV fields. Other source text and numeric values are retained. Every property is paired as `us_customary` and `metric`; the adapter does not convert units. It also extracts each property's original Readme description and exact US/metric source-column locations. Those descriptions preserve the workbook's field-specific unit expressions (for example, `lb/ft (kg/m)`), rather than assigning a guessed universal unit to all numeric fields.
 
 ## Run locally
 

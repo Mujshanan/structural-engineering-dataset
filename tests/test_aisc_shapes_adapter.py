@@ -36,6 +36,12 @@ class AiscShapesAdapterTests(unittest.TestCase):
         row[84 + 2] = 610.0
         row[84 + 3] = "–"
         sheet.append(row)
+        readme = workbook.create_sheet("Readme")
+        readme.append(["Column in Database", "Variable", "Description"])
+        readme.append(["E (CI)", "P0", "Test property, lb/ft (kg/m)"])
+        readme.append(["F (CJ)", "P1", "Test property, in. (mm)"])
+        for i in range(2, 80):
+            readme.append([f"{i+5}", f"P{i}", f"Test property {i}"])
         workbook.save(path)
 
     def test_extracts_paired_units_and_nulls(self):
@@ -48,6 +54,9 @@ class AiscShapesAdapterTests(unittest.TestCase):
             self.assertEqual(catalog["records"][0]["properties"]["P0"]["us_customary"], 12.0)
             self.assertEqual(catalog["records"][0]["properties"]["P0"]["metric"], 610.0)
             self.assertIsNone(catalog["records"][0]["properties"]["P1"]["metric"])
+            self.assertIn("lb/ft (kg/m)", catalog["property_definitions"]["P0"]["source_description"])
+            self.assertEqual(catalog["property_definitions"]["P0"]["us_customary_source_column"], "E")
+            self.assertEqual(catalog["property_definitions"]["P0"]["metric_source_column"], "CI")
 
     def test_output_files_and_manifest_are_written(self):
         with tempfile.TemporaryDirectory() as tmp:

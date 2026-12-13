@@ -100,12 +100,15 @@ jobs:
 
       - name: Publish non-sensitive run summary
         if: always()
+        env:
+          REPORT_PATH: ${{ runner.temp }}/aisc-upstream-comparison.json
         run: |
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
+          import os
           from pathlib import Path
 
-          report = Path("$RUNNER_TEMP/aisc-upstream-comparison.json")
+          report = Path(os.environ["REPORT_PATH"])
           print("## Private AISC catalog comparison")
           if not report.is_file():
               print("No comparison report was produced. Inspect the failed step for input or execution errors.")

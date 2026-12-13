@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "element.steel.beam.aisc360",
+  "entry_type": "element_template",
+  "name": "Steel beam design — AISC 360",
+  "version": "0.1.0",
+  "status": "draft",
+  "summary": "Illustrative contract for a steel beam element template. Not an implemented or approved design procedure.",
+  "discipline": "steel",
+  "tags": ["beam", "W-shape", "AISC", "LRFD"],
+  "interfaces": {
+    "inputs": [
+      { "name": "span", "data_type": "number", "required": true, "unit": "m" },
+      { "name": "section_id", "data_type": "string", "required": true },
+      { "name": "steel_grade_id", "data_type": "reference", "required": true },
+      { "name": "design_actions", "data_type": "object", "required": true },
+      { "name": "unbraced_length", "data_type": "number", "required": true, "unit": "m" }
+    ],
+    "outputs": [
+      { "name": "design_status", "data_type": "string", "required": true },
+      { "name": "governing_limit_state", "data_type": "string", "required": false },
+      { "name": "utilization_results", "data_type": "array", "required": true },
+      { "name": "calculation_record", "data_type": "reference", "required": true }
+    ],
+    "units_systems": ["SI", "US_customary", "explicit_per_field"]
+  },
+  "relationships": [
+    {
+      "relationship_type": "uses_data",
+      "target_entry_id": "data.sections.aisc-shapes-v16",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Candidate section-property source; adapter acceptance remains pending."
+    },
+    {
+      "relationship_type": "implements_code_reference",
+      "target_entry_id": "code.aisc.360-22",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Code basis and clause traceability."
+    },
+    {
+      "relationship_type": "uses_calculation",
+      "target_entry_id": "calculation.steel.flexure.aisc360",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Flexural resistance calculation; implementation not yet supplied."
+    },
+    {
+      "relationship_type": "uses_calculation",
+      "target_entry_id": "calculation.steel.shear.aisc360",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Shear resistance calculation; implementation not yet supplied."
+    }
+  ],
+  "code_references": [
+    {
+      "reference_entry_id": "code.aisc.360-22",
+      "edition": "ANSI/AISC 360-22",
+      "locator": "F",
+      "usage": "Applicable flexural design provisions to be mapped in the calculation entries.",
+      "applicability": "Depends on section classification, restraint, loading and applicable limit states."
+    }
+  ],
+  "deliverables": ["calculation_sheet", "boq", "report"],
+  "verification": {
+    "benchmark_ids": [],
+    "test_paths": [],
+    "independent_check": "Not yet defined.",
+    "cal_disposition": "NOT_ASSESSED"
+  },
+  "provenance": {
+    "origin_type": "original",
+    "notes": "Schema example only. Referenced entries are planned identifiers and are not yet registered implementations."
+  },
+  "spec": {
+    "design_method": "LRFD",
+    "design_scope": "To be explicitly bounded before implementation.",
+    "assumptions": [],
+    "exclusions": ["Connection design", "Global frame stability", "Fire design"]
+  }
+}

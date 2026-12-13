@@ -28,6 +28,17 @@ Illustrative manifests:
 
 These examples are **draft contracts**, not executable or validated engineering procedures. Some referenced entries are planned identifiers and are intentionally unresolved until their own implementations are registered.
 
+## Canonical format policy
+
+The repository follows a strict four-layer format architecture:
+
+- **JSON/XML + Python:** canonical logic and structured data.
+- **IFC + DXF:** BIM/CAD interchange.
+- **CSV + Markdown:** tabular data and documentation.
+- **Typst:** report presentation, including calculation sheets and design reports.
+
+See [the detailed format and interchange policy](docs/architecture/format-policy.md). Exported artifacts are derived from canonical records; engineering logic is not duplicated in drawings or reports.
+
 ## Core principles
 
 1. Keep element calculations reusable; compose them into structure templates rather than duplicating their implementations.

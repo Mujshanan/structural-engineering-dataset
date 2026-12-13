@@ -31,7 +31,7 @@
     "source_columns_available": 166,
     "export": {
       "policy": "No committed CSV/JSON source-of-truth exports. Any normalized records are generated locally/runtime from the hash-pinned workbook and treated as derived artifacts.",
-      "reader": "A deterministic Python workbook adapter is planned; it must verify the source SHA-256 and fail closed on ambiguous worksheet/header mappings."
+      "reader": "scripts/extract_aisc_w_shapes.py verifies the pinned source SHA-256, validates the Database v16.0 imperial header block, and emits 289 W records. WGo is included from source column 84; source dash markers are normalized to null."
     },
     "checks_completed": [
       "289 W-shape records extracted",
@@ -45,7 +45,7 @@
       "full 289-record comparison against all corresponding Manual tables",
       "independent recomputation of all section properties",
       "formal unit-conversion and dimensional-analysis test suite",
-      "source worksheet/header mapping review and reproducible extraction script",
+      "broader malformed-input and schema-drift tests",
       "license and redistribution assessment"
     ]
   },
@@ -64,8 +64,8 @@
     ],
     "required_next_checks": [
       "Obtain written AISC clarification for workbook and extracted-data redistribution, open-source use, and commercial Tessera use.",
-      "Inspect and document exact workbook sheet names and source-column mapping.",
-      "Implement a deterministic Python reader that verifies the source SHA-256 before parsing.",
+      "Workbook mapping documented: Database v16.0 worksheet; imperial block columns A:CF; WGo at column 84; SI block starts at column 85.",
+      "Reproducible reader implemented at scripts/extract_aisc_w_shapes.py; it verifies the source SHA-256 before parsing.",
       "Reproduce all 289 reported W-shape records from the pinned workbook.",
       "Add automated tests for missing, duplicate, malformed, and unit-mismatched records.",
       "Reproduce the six W44 regression comparisons and expand independent checks for the declared scope.",

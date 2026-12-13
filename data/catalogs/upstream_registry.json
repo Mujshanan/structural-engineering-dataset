@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "purpose": "Track reusable upstream section-property catalogs without duplicating their records in this repository.",
+  "purpose": "Track reusable upstream engineering-data catalogs as one source layer within the Structural Engineering Template Synthesis and Validation repository.",
   "policy": {
     "canonical_data_storage": "Do not mirror third-party or AISC-derived section records unless required for a declared use case and redistribution rights are confirmed.",
     "runtime_access": "Use pinned upstream package/data revisions through adapters; normalize identifiers and units at the adapter boundary.",
@@ -105,5 +105,7 @@
     "canonical_runtime_contract": "Tessera-owned normalized adapter schema; source records remain upstream unless an explicit data-retention and licensing decision is approved.",
     "production_status": "ABSTAIN",
     "next_gate": "Run all-family identifier/count and field-level comparison against the authorized AISC Shapes Database v16.0 workbook; inspect per-family schemas and license terms before adoption."
-  }
+  },
+  "repository_role": "This catalog registry supports element and structure templates; it is not the complete template library.",
+  "integration_boundary": "Catalogs are consumed through version-pinned adapters. Element and structure templates declare exact data dependencies through versioned library-entry relationships."
 }

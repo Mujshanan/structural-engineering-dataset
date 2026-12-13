@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "structure.rcc.villa.generic",
+  "entry_type": "structure_template",
+  "name": "Generic RCC villa",
+  "version": "0.1.0",
+  "status": "draft",
+  "summary": "Illustrative composition manifest for a reinforced-concrete villa; it is not a complete building design.",
+  "discipline": "concrete",
+  "tags": ["villa", "residential", "RCC", "low-rise"],
+  "interfaces": {
+    "inputs": [
+      { "name": "architectural_model", "data_type": "reference", "required": true },
+      { "name": "storey_configuration", "data_type": "array", "required": true },
+      { "name": "site_and_geotechnical_data", "data_type": "object", "required": true },
+      { "name": "project_code_profile", "data_type": "reference", "required": true }
+    ],
+    "outputs": [
+      { "name": "structural_model", "data_type": "reference", "required": true },
+      { "name": "design_results", "data_type": "object", "required": true },
+      { "name": "quantity_model", "data_type": "reference", "required": true }
+    ],
+    "units_systems": ["SI", "US_customary", "explicit_per_field"]
+  },
+  "relationships": [
+    {
+      "relationship_type": "composes_element",
+      "target_entry_id": "element.concrete.slab.generic",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Floor and roof slab design."
+    },
+    {
+      "relationship_type": "composes_element",
+      "target_entry_id": "element.concrete.beam.generic",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Beam design."
+    },
+    {
+      "relationship_type": "composes_element",
+      "target_entry_id": "element.concrete.column.generic",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Column design."
+    },
+    {
+      "relationship_type": "composes_element",
+      "target_entry_id": "element.foundation.isolated-footing.generic",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Foundation design where appropriate to the geotechnical and structural conditions."
+    },
+    {
+      "relationship_type": "executes_workflow",
+      "target_entry_id": "workflow.building.analysis-design.generic",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Model, analyze, design and coordinate the structure."
+    },
+    {
+      "relationship_type": "produces_deliverable",
+      "target_entry_id": "deliverable.boq.structural.generic",
+      "version": "0.1.0",
+      "required": true,
+      "purpose": "Generate traceable structural quantities."
+    }
+  ],
+  "deliverables": ["boq", "calculation_sheet", "drawing", "report", "schedule"],
+  "verification": {
+    "benchmark_ids": [],
+    "test_paths": [],
+    "independent_check": "Not yet defined.",
+    "cal_disposition": "NOT_ASSESSED"
+  },
+  "provenance": {
+    "origin_type": "original",
+    "notes": "Illustrative composition only. Referenced entries are planned identifiers and must be implemented and validated before execution."
+  },
+  "spec": {
+    "structure_family": "reinforced_concrete_residential",
+    "configuration_parameters": ["grid", "storeys", "floor_heights", "spans", "lateral_system"],
+    "composition_policy": "Element templates are referenced by immutable versions; structure-specific assumptions remain in this manifest.",
+    "design_scope": "To be declared for each project and code profile."
+  }
+}

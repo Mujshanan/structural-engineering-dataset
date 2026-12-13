@@ -74,3 +74,40 @@ The tool is designed to run against local clones so the exact CSV bytes and full
 ## Data rights and trust boundary
 
 Generated catalog and comparison outputs are local and ignored by Git. Do not commit or redistribute AISC-derived output until the relevant data-rights review is complete. Successful parsing or matching proves only conformance to the comparison procedure and inputs. It does not prove source accuracy, code compliance, design adequacy, or licensing rights. Production adoption remains ABSTAIN pending provenance, rights review, engineering validation and CAL evidence.
+
+
+## Run the comparison in GitHub Actions with a private catalog
+
+The repository includes `.github/workflows/aisc-private-upstream-comparison.yml`. It is deliberately `workflow_dispatch`-only: it does not run on pull requests, pushes, or forks, and it does not expose the private-input token to untrusted PR code.
+
+### One-time private input setup
+
+1. Create or use a **private GitHub repository** that you control. Store the authorized `aisc-shapes-v16.0.json` there (for example, at the repository root). Do not add the catalog to this public repository.
+2. Create a fine-grained GitHub token restricted to that private input repository, with **Contents: read-only** permission. Add it to this public repository's Actions secrets as `AISC_INPUTS_READ_TOKEN`. Do not use a broad personal access token if a repository-scoped token is available.
+3. Calculate the SHA-256 of the exact JSON file and retain it alongside the private input. The workflow requires this expected hash and verifies it before comparison.
+
+### Run
+
+On the public repository's Actions tab, select **Private AISC catalog comparison** → **Run workflow**. Supply:
+- the private input repository as `owner/repository`;
+- its branch, tag, or immutable commit ref;
+- the catalog path within that private repository;
+- the exact 64-character SHA-256 of the catalog JSON.
+
+Select the comparison branch when dispatching the workflow so the code under review is what executes. The upstream source is checked out at the pinned commit `2a81841a18721d5e461b8f8bc8bc5e7e3f880ea7`, not at a moving branch.
+
+### Privacy and output handling
+
+The catalog is fetched from the private repository using the read-only Actions secret. The detailed JSON comparison report is written only to the ephemeral GitHub-hosted runner's temporary directory. It is **not** uploaded as an Actions artifact, committed, cached, or published as a repository file. The workflow summary exposes aggregate counts and the MATCH/DIFFERENCES_FOUND result only; it does not print row-level property values or attach the detailed report. The runner is discarded after the job.
+
+The public workflow code and pinned public upstream CSV checkout remain visible in this public repository. Do not place credentials in workflow inputs. Anyone with permission to dispatch workflows should be trusted to access the comparison result and its aggregate summary. Review repository Actions access and secret access policies before use.
+
+A `MATCH` means only that this exact private catalog file matched the checked-in comparator against the pinned upstream snapshot under its declared field rules. It is not a CAL PASS, engineering approval, source-authority determination, or redistribution permission. A mismatch exits non-zero. The report's engineering approval and CAL disposition remain NOT ASSESSED.
+
+### Current catalog hash
+
+The recovered working copy currently has SHA-256:
+
+`775c37ac0cbbe35a7ccf22715b28f2f8fcf084f0e6ca6660d19e172e62bd3082`
+
+Use this only if the file placed in the private repository is byte-for-byte identical to that working copy; recompute the hash after any modification or reserialization.

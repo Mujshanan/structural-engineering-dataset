@@ -5,7 +5,7 @@
   "description": "Adapter output contract preserving source identifiers and paired US customary/metric properties.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "catalog_id", "edition", "source", "units", "property_names", "record_count", "family_counts", "records"],
+  "required": ["schema_version", "catalog_id", "edition", "source", "units", "property_names", "property_definitions", "record_count", "family_counts", "records"],
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "catalog_id": { "type": "string", "const": "aisc.shapes.v16.0" },
@@ -33,6 +33,24 @@
       }
     },
     "property_names": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "property_definitions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.+$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_description", "us_customary_source_column", "metric_source_column", "unit_handling"],
+          "properties": {
+            "source_description": { "type": "string", "minLength": 1 },
+            "us_customary_source_column": { "type": "string", "pattern": "^[A-Z]{1,2}$" },
+            "metric_source_column": { "type": "string", "pattern": "^[A-Z]{1,2}$" },
+            "unit_handling": { "type": "string" }
+          }
+        }
+      }
+    },
     "record_count": { "type": "integer", "minimum": 0 },
     "family_counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
     "skipped_blank_rows": { "type": "integer", "minimum": 0 },

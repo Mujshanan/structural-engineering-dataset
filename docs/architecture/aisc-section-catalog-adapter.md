@@ -28,7 +28,7 @@ Default outputs are written to `generated/aisc-shapes-v16.0/`:
 - `aisc-shapes-v16.0.csv` — flat table with explicit unit-system suffixes.
 - `manifest.json` — source workbook hash, output hashes, record counts and non-approval status.
 
-Optionally pin the source workbook bytes:
+For the locally inspected workbook, the observed SHA-256 is `dda42e5044a2e1d9ba764c0dd28ba661033654f4ef88a7941aa784165d62e4c7`. You can use it to pin that exact file. Optionally pin the source workbook bytes:
 
 ```bash
 python tools/aisc_shapes_adapter.py source.xlsx --expected-sha256 <expected_sha256>

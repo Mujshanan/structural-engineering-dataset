@@ -18,6 +18,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from openpyxl.utils import get_column_letter
+
 try:
     from openpyxl import load_workbook
 except ImportError as exc:
@@ -86,6 +88,29 @@ def load_catalog(workbook_path: Path) -> dict[str, Any]:
             name for name in us_headers
             if name not in {"Type", "T_F"} and name not in IDENTIFIER_FIELDS
         ]
+
+        if "Readme" not in book.sheetnames:
+            raise ValueError("Required 'Readme' worksheet with source property definitions not found")
+        definitions_by_name: dict[str, str] = {}
+        for definition_row in book["Readme"].iter_rows(values_only=True):
+            if len(definition_row) > 3 and definition_row[2] is not None and definition_row[3] is not None:
+                variable = re.sub(r"\s+", "", str(definition_row[2])).strip()
+                description = " ".join(str(definition_row[3]).split())
+                if variable and description:
+                    definitions_by_name[variable] = description
+
+        metric_index = {name: index for index, name in enumerate(metric_headers)}
+        property_definitions: dict[str, Any] = {}
+        for name in property_names:
+            if name not in definitions_by_name or name not in metric_index:
+                raise ValueError(f"Missing source Readme definition or metric column for property {name!r}")
+            property_definitions[name] = {
+                "source_description": definitions_by_name[name],
+                "us_customary_source_column": get_column_letter(us_headers.index(name) + 1),
+                "metric_source_column": get_column_letter(EXPECTED_US_COLUMNS + metric_index[name] + 1),
+                "unit_handling": "Source description carries the published unit expression; values are copied without conversion.",
+            }
+
         records: list[dict[str, Any]] = []
         identifiers: set[str] = set()
         family_counts: Counter[str] = Counter()
@@ -149,6 +174,7 @@ def load_catalog(workbook_path: Path) -> dict[str, Any]:
                 "metric": "As defined by the AISC v16.0 workbook Readme; field-specific source units are preserved in source property definitions.",
             },
             "property_names": property_names,
+            "property_definitions": property_definitions,
             "record_count": len(records),
             "family_counts": dict(sorted(family_counts.items())),
             "skipped_blank_rows": skipped_blank_rows,

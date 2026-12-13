@@ -6,38 +6,71 @@
   "source": {
     "official_landing_page": "https://www.aisc.org/aisc/publications/steel-construction-manual/shapes-database-v160/",
     "expected_format": "Excel workbook (.xlsx)",
-    "description": "Section dimensions and properties associated with the AISC Steel Construction Manual, 16th Edition."
+    "description": "Section dimensions and properties associated with the AISC Steel Construction Manual, 16th Edition.",
+    "canonical_artifact": "Original AISC Shapes Database v16.0 Excel workbook",
+    "repository_policy": "Workbook is not committed to this public repository pending written clarification of redistribution rights; retain in private/local storage."
   },
   "acquisition": {
-    "status": "OFFICIAL_SOURCE_IDENTIFIED_ACQUISITION_PENDING",
-    "acquired": false,
-    "acquired_from": null,
+    "status": "USER_PROVIDED_FILE_HASHED",
+    "acquired": true,
+    "acquired_from": "User-uploaded workbook in ChatGPT conversation; original download provenance not independently established",
     "acquired_at_utc": null,
-    "filename": null,
-    "size_bytes": null,
-    "sha256": null,
-    "notes": "The official AISC landing page has been identified. The workbook bytes have not yet been acquired in this repository. No checksum or worksheet mapping is asserted."
+    "filename": "Aisc-shapes-database-v16.0.xlsx",
+    "size_bytes": 2021544,
+    "sha256": "dda42e5044a2e1d9ba764c0dd28ba661033654f4ef88a7941aa784165d62e4c7",
+    "notes": "SHA-256 recomputed from the exact uploaded workbook bytes. It matches the previously recorded candidate hash, but this match alone does not establish the download source or official provenance. Workbook is not committed to this repository pending licensing review."
   },
   "data_status": {
-    "extracted": false,
-    "units_preserved": false,
+    "extracted": true,
+    "units_preserved": true,
     "independent_spot_checks_complete": false,
     "production_eligible": false,
-    "status": "NOT_YET_VERIFIED"
+    "status": "EXTRACTED_UNVERIFIED",
+    "shape_family": "W",
+    "record_count": 289,
+    "source_columns_available": 166,
+    "export": {
+      "policy": "No committed CSV/JSON source-of-truth exports. Any normalized records are generated locally/runtime from the hash-pinned workbook and treated as derived artifacts.",
+      "reader": "scripts/extract_aisc_w_shapes.py verifies the pinned source SHA-256, validates the Database v16.0 imperial header block, and emits 289 W records. WGo is included from source column 84; source dash markers are normalized to null."
+    },
+    "checks_completed": [
+      "289 W-shape records extracted",
+      "section labels checked for uniqueness",
+      "13 essential property fields checked for missing values",
+      "six W44 records cross-checked against AISC Manual 16th Edition Table 1-1",
+      "16 values checked per W44 record; 96 field comparisons total; no mismatches reported",
+      "ZIP package integrity checked"
+    ],
+    "checks_not_completed": [
+      "full 289-record comparison against all corresponding Manual tables",
+      "independent recomputation of all section properties",
+      "formal unit-conversion and dimensional-analysis test suite",
+      "broader malformed-input and schema-drift tests",
+      "license and redistribution assessment"
+    ]
   },
   "planned_extraction": {
     "unit_systems": [
       "US customary",
       "SI"
     ],
-    "target_shape_for_initial_regression": "W18X50",
-    "required_checks": [
-      "Inspect workbook sheets, headers, units, and release metadata.",
-      "Extract W18X50 dimensions and section properties without manual transcription.",
-      "Preserve source values and units exactly; record normalized values separately.",
-      "Independently compare selected values against the AISC Manual 16th Edition and an independently implemented property check where applicable.",
-      "Recompute the SHA-256 from the acquired workbook bytes and bind all extracts to that hash.",
-      "Add regression tests for missing, duplicate, malformed, and unit-mismatched records."
+    "initial_regression_records": [
+      "W44X408",
+      "W44X368",
+      "W44X335",
+      "W44X290",
+      "W44X262",
+      "W44X230"
+    ],
+    "required_next_checks": [
+      "Obtain written AISC clarification for workbook and extracted-data redistribution, open-source use, and commercial Tessera use.",
+      "Workbook mapping documented: Database v16.0 worksheet; imperial block columns A:CF; WGo at column 84; SI block starts at column 85.",
+      "Reproducible reader implemented at scripts/extract_aisc_w_shapes.py; it verifies the source SHA-256 before parsing.",
+      "Reproduce all 289 reported W-shape records from the pinned workbook.",
+      "Add automated tests for missing, duplicate, malformed, and unit-mismatched records.",
+      "Reproduce the six W44 regression comparisons and expand independent checks for the declared scope.",
+      "Independently recompute selected geometric properties and perform dimensional checks.",
+      "Keep generated CSV/JSON as local/runtime artifacts unless redistribution permission is confirmed."
     ]
   },
   "related_design_references": {
@@ -51,25 +84,25 @@
     }
   },
   "licensing": {
-    "redistribution_status": "NOT_ASSESSED",
-    "notes": "Check AISC access and licensing terms before committing or redistributing the workbook. A public download page does not by itself establish redistribution permission."
+    "redistribution_status": "WRITTEN_CLARIFICATION_REQUIRED",
+    "notes": "Preliminary review of AISC's official Shapes Database page, copyright permissions page, and website terms does not establish permission to redistribute the workbook or derivative extracts. Keep the workbook and generated exports private/local until AISC confirms applicable rights in writing, including open-source and commercial Tessera use."
   },
   "promotion_policy": {
     "allowed_statuses": [
       "OFFICIAL_SOURCE_IDENTIFIED_ACQUISITION_PENDING",
-      "ACQUIRED_UNHASHED",
+      "USER_PROVIDED_FILE_HASHED",
       "ACQUIRED_HASHED",
       "EXTRACTED_UNVERIFIED",
       "INDEPENDENTLY_CHECKED",
       "APPROVED_FOR_DECLARED_SCOPE"
     ],
-    "current_status": "OFFICIAL_SOURCE_IDENTIFIED_ACQUISITION_PENDING",
+    "current_status": "EXTRACTED_UNVERIFIED",
     "promotion_requires": [
-      "Exact source workbook acquired through an authorized route.",
+      "Source provenance documented.",
       "Verified SHA-256 and file size.",
       "Worksheet and column mapping documented.",
-      "Unit and extraction checks passing.",
-      "Independent spot checks passing.",
+      "Full extraction, unit, and schema checks passing.",
+      "Independent comparisons passing for the declared scope.",
       "License and redistribution conditions recorded."
     ]
   },
@@ -88,17 +121,11 @@
         "VBA source modules and unit-test modules"
       ],
       "repository_purpose": "VBA library for rolled steel shapes and built-up sections; README states its AISC shapes data is for the 15th edition.",
-      "assessment": "Useful as a historical v15.0 discovery/reference candidate and as an example of a VBA object model for rolled and built-up sections. It is not the required v16.0 catalog and is not a governing source for AISC 360-22.",
+      "assessment": "Historical v15.0 discovery/reference candidate only; not the v16.0 catalog or a governing source for AISC 360-22.",
       "trust_status": "THIRD_PARTY_CANDIDATE_NOT_VERIFIED",
-      "provenance": {
-        "repository_tree_commit": "219fde152b18c69d500772f26816b6ce0496e0bd",
-        "csv_v15_git_blob_sha": "79821fe131c33995c21e20c1e3d08ffde4b83de8",
-        "xlsx_v15_git_blob_sha": "0a9b2e087ae65b1a2ed51080952fac031cc26cfa",
-        "note": "These are Git object identifiers, not SHA-256 checksums of downloaded file bytes. No byte-level checksum or independent validation has been performed."
-      },
-      "licensing": "No repository LICENSE file was present in the inspected repository tree. Do not assume the embedded AISC data or workbook may be redistributed or reused; assess AISC terms and repository rights separately.",
+      "licensing": "No repository LICENSE file was present in the inspected repository tree. Do not assume embedded AISC data or workbook may be redistributed.",
       "intended_use": [
-        "Historical comparison only after extracting and validating v15.0 records.",
+        "Historical comparison only after validation.",
         "Review software architecture and tests for shape-object and built-up-section handling.",
         "Do not import its data into the v16.0 production catalog."
       ]

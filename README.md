@@ -55,7 +55,7 @@ See [the detailed format and interchange policy](docs/architecture/format-policy
 
 The AISC section catalog registry remains one part of the engineering-data library. The current primary integration candidate is the pinned `steel-design` AISC v16 catalog. Family coverage has been inventoried and W-shape values compared, but all-family value comparison, licensing review and adapter acceptance remain pending.
 
-See [the AISC upstream adoption decision](data/catalogs/aisc_shapes_v16.0/ADOPTION_DECISION.md) and [the upstream registry](data/catalogs/upstream_registry.json).
+See [the AISC upstream adoption decision](data/catalogs/aisc_shapes_v16.0/ADOPTION_DECISION.md) and [the upstream registry](data/catalogs/upstream_registry.json). The local [AISC v16.0 workbook adapter](docs/architecture/aisc-section-catalog-adapter.md) generates paired-unit JSON/CSV outputs and provenance hashes; generated records remain local pending data-rights review.
 
 No AISC-derived dataset is production-approved. The W-only extraction work remains a validation/reference exercise, not a parallel canonical catalog.
 

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "entry_id": "deliverable.calculation-sheet.generic",
+  "entry_type": "deliverable_template",
+  "name": "Engineering calculation sheet",
+  "version": "0.1.0",
+  "status": "draft",
+  "summary": "Generic calculation-sheet output contract consuming structured calculation and verification results.",
+  "discipline": "general",
+  "tags": ["calculation-sheet", "reporting", "traceability"],
+  "interfaces": {
+    "inputs": [
+      { "name": "calculation_result", "data_type": "reference", "required": true },
+      { "name": "code_citation_records", "data_type": "array", "required": true },
+      { "name": "project_metadata", "data_type": "object", "required": true },
+      { "name": "verification_evidence", "data_type": "reference", "required": true }
+    ],
+    "outputs": [
+      { "name": "document_file", "data_type": "reference", "required": true },
+      { "name": "generation_manifest", "data_type": "object", "required": true }
+    ],
+    "units_systems": ["explicit_per_field"]
+  },
+  "relationships": [
+    {
+      "relationship_type": "produces_deliverable",
+      "target_entry_id": "deliverable.boq.structural.generic",
+      "version": "0.1.0",
+      "required": false,
+      "purpose": "Related quantity output may be generated from the same verified result set."
+    }
+  ],
+  "deliverables": ["calculation_sheet", "report"],
+  "verification": {
+    "benchmark_ids": [],
+    "test_paths": [],
+    "independent_check": "Validate document fields and traceability against source result and evidence manifests.",
+    "cal_disposition": "NOT_ASSESSED"
+  },
+  "provenance": {
+    "origin_type": "original",
+    "notes": "Illustrative output contract; no document generator is implemented yet."
+  },
+  "spec": {
+    "formats": ["PDF", "DOCX", "HTML"],
+    "required_sections": ["project", "design_basis", "inputs", "method", "results", "code_references", "verification", "limitations"],
+    "must_not_recalculate": true,
+    "must_record": ["input_result_hash", "template_version", "generated_at", "code_reference_versions"]
+  }
+}

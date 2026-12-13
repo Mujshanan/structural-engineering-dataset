@@ -2,6 +2,8 @@
 
 ## Purpose
 
+The canonical format policy is defined in [format-policy.md](format-policy.md): JSON/XML + Python for logic and data, IFC + DXF for BIM/CAD interchange, CSV + Markdown for tables and documentation, and Typst for report presentation.
+
 The repository is a versioned library of reusable structural-engineering knowledge and workflows. It is not merely a folder of calculation scripts or a mirrored data catalog.
 
 The common contract is `schemas/library-entry.schema.json`. Every published library item receives a stable `entry_id`, an independent semantic version, an explicit lifecycle status, typed interfaces, pinned relationships and provenance.

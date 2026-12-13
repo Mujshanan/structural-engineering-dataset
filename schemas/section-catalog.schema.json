@@ -64,7 +64,7 @@
           "shape_type": { "type": "string", "minLength": 1 },
           "section_id": { "type": "string", "minLength": 1 },
           "manual_label": { "type": "string", "minLength": 1 },
-          "special_note_flag": { "type": "string", "enum": ["T", "F"] },
+          "special_note_flag": { "type": ["string", "null"], "enum": ["T", "F", null], "description": "Null represents the source en-dash marker where the AISC Boolean flag is not applicable." },
           "properties": {
             "type": "object",
             "additionalProperties": {

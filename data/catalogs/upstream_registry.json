@@ -1,0 +1,109 @@
+{
+  "registry_version": "1.0.0",
+  "purpose": "Track reusable upstream section-property catalogs without duplicating their records in this repository.",
+  "policy": {
+    "canonical_data_storage": "Do not mirror third-party or AISC-derived section records unless required for a declared use case and redistribution rights are confirmed.",
+    "runtime_access": "Use pinned upstream package/data revisions through adapters; normalize identifiers and units at the adapter boundary.",
+    "validation": "Validate coverage, identifiers, required properties, units, source provenance, and representative/full-record comparisons against an authorized reference workbook.",
+    "authority": "An upstream repository or software license does not establish engineering correctness or permission to redistribute source-derived data.",
+    "promotion": "No catalog is production-eligible solely because it is present in an upstream repository."
+  },
+  "candidates": [
+    {
+      "id": "steel-design",
+      "repository": "axaltamirano/steel-design",
+      "url": "https://github.com/axaltamirano/steel-design",
+      "revision": "2a81841a18721d5e461b8f8bc8bc5e7e3f880ea7",
+      "revision_date": "2026-11-01",
+      "license": "MIT (software repository; AISC-derived data redistribution rights remain separately unresolved)",
+      "data_location": "src/steel_design/data/*.csv",
+      "format": "CSV, US customary units",
+      "family_files": [
+        "2l.csv",
+        "c.csv",
+        "hp.csv",
+        "hss_rect.csv",
+        "hss_round.csv",
+        "l.csv",
+        "m.csv",
+        "mc.csv",
+        "mt.csv",
+        "pipe.csv",
+        "s.csv",
+        "st.csv",
+        "w.csv",
+        "wt.csv"
+      ],
+      "observed_record_counts": {
+        "2L": 639,
+        "C": 32,
+        "HP": 22,
+        "HSS_RECT": 525,
+        "HSS_ROUND": 189,
+        "L": 137,
+        "M": 16,
+        "MC": 40,
+        "MT": 14,
+        "PIPE": 51,
+        "S": 28,
+        "ST": 28,
+        "W": 289,
+        "WT": 289,
+        "TOTAL": 2299
+      },
+      "coverage_assessment": "All 13 AISC family groupings represented; HSS is split into rectangular and round files. Counts align with the v16.0 family counts previously inventoried.",
+      "comparison_status": "W-family only: 289/289 identifiers; 10,982 numeric comparisons across 38 shared fields; zero mismatches against the locally held v16.0 workbook-derived export. No all-family value comparison has yet been completed.",
+      "limitations": [
+        "Python >=3.13 according to the pinned README.",
+        "Catalog is US customary only in the inspected CSV files; metric data is not provided there.",
+        "Per-family property schemas differ; adapter must not assume a universal set of fields.",
+        "Upstream README identifies an AISC Shapes Database v16.0 workbook as the regeneration source, but byte identity with the locally held workbook has not been established.",
+        "MIT license applies to repository software; do not infer permission to redistribute AISC-derived data."
+      ],
+      "intended_role": "Primary integration candidate, not yet accepted as canonical or production-approved.",
+      "trust_status": "CANDIDATE_FAMILY_COVERAGE_REVIEWED_W_ONLY_VALUES_COMPARED"
+    },
+    {
+      "id": "structural-shapes",
+      "repository": "cmccomb/structural-shapes",
+      "url": "https://github.com/cmccomb/structural-shapes",
+      "revision": "afacff69cc69fb098d8eee6a26b11022a81a5c50",
+      "license": "MIT (software repository; source-data rights require separate assessment)",
+      "data_location": "data/aisc-v16.csv",
+      "format": "CSV/Rust library",
+      "observed_record_count": 2299,
+      "comparison_status": "W-family only: 289/289 identifiers; 5,202 numeric comparisons across 18 shared fields; zero mismatches against the local v16.0 workbook-derived export.",
+      "limitations": [
+        "Its data README reports a source workbook SHA-256 different from the locally held workbook.",
+        "The shared W comparison covers fewer fields than steel-design.",
+        "Project documentation warns that idealized geometry-derived properties may differ from published catalog properties; derived geometry must not silently replace published values."
+      ],
+      "intended_role": "Secondary comparison/lookup implementation.",
+      "trust_status": "SECONDARY_CANDIDATE_W_VALUES_COMPARED"
+    },
+    {
+      "id": "openbuilding",
+      "repository": "DannCarlo/OpenBuilding",
+      "url": "https://github.com/DannCarlo/OpenBuilding",
+      "license": "MIT project code; data rights and provenance require separate review",
+      "intended_role": "Section geometry and visualization integration, not the primary property catalog.",
+      "trust_status": "GEOMETRY_VIEWER_CANDIDATE_NOT_PROPERTY_AUTHORITY"
+    },
+    {
+      "id": "steelpy",
+      "repository": "evanfaler/steelpy",
+      "url": "https://github.com/evanfaler/steelpy",
+      "license": "Apache-2.0 project code; data rights and provenance require separate review",
+      "intended_role": "Alternative Python lookup adapter for later evaluation.",
+      "trust_status": "ALTERNATIVE_CANDIDATE_EDITION_PROVENANCE_PENDING"
+    }
+  ],
+  "current_decision": {
+    "primary_candidate": "steel-design",
+    "secondary_comparator": "structural-shapes",
+    "geometry_viewer_candidate": "OpenBuilding",
+    "canonical_runtime_contract": "Tessera-owned normalized adapter schema; source records remain upstream unless an explicit data-retention and licensing decision is approved.",
+    "production_status": "ABSTAIN",
+    "next_gate": "Run all-family identifier/count and field-level comparison against the authorized AISC Shapes Database v16.0 workbook; inspect per-family schemas and license terms before adoption."
+  }
+}

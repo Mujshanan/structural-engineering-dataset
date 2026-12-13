@@ -23,7 +23,7 @@ class AiscUpstreamComparisonTests(unittest.TestCase):
                 "A": "3.63",
                 "Ix": "100.0",
             }] if filename == "w.csv" else [])
-            fields = ["EDI_Std_Nomenclature", "AISC_Manual_Label", "T_F", "W", "A", "Ix"]
+            fields = sorted({key for row in rows for key in row} | {"EDI_Std_Nomenclature", "AISC_Manual_Label", "T_F", "W", "A", "Ix"})
             with (directory / filename).open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=fields)
                 writer.writeheader()

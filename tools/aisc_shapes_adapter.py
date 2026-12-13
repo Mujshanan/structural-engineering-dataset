@@ -145,7 +145,11 @@ def load_catalog(workbook_path: Path) -> dict[str, Any]:
                 for name in property_names
             }
             flag = normalize_cell(us_values.get("T_F"))
-            if flag not in {"T", "F"}:
+            # AISC uses an en dash for families where this Boolean flag is
+            # not applicable (for example S, HP, C, HSS, angles and 2L).
+            # normalize_cell maps that source marker to None; preserve it as
+            # null rather than rejecting valid catalog records.
+            if flag not in {"T", "F", None}:
                 raise ValueError(f"Row {row_number}: invalid T_F flag {flag!r}")
 
             records.append({

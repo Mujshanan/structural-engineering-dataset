@@ -33,7 +33,18 @@ At the pinned `steel-design` revision, the repository contains 14 CSV files repr
 | WT | 289 |
 | **Total** | **2,299** |
 
-These counts align with the previously inventoried AISC Shapes Database v16.0 family counts. This establishes broad family coverage, not value-level equivalence for every family.
+These counts align exactly with the locally inspected AISC Shapes Database v16.0 workbook family counts. All 13 family identifier sets were compared using sorted-identifier fingerprints; each family count and fingerprint matched the workbook.
+
+### All-family identifier and common-property screening
+
+A second screening comparison was performed against the pinned revision and the locally extracted workbook:
+
+- All 13 family identifier sets matched exactly (2,299 unique identifiers; no missing or extra IDs).
+- Ten numeric fields present in every upstream family CSV were screened: `W`, `A`, `Ix`, `Zx`, `Sx`, `rx`, `Iy`, `Zy`, `Sy`, and `ry`.
+- The sorted per-family record fingerprints over section ID plus those ten fields matched for all 13 families, including null/blank positions. This covers 22,990 field positions across 2,299 records, with no fingerprint differences.
+- HSS rectangular and round files were combined for the HSS family comparison.
+
+This is a compact screening check using deterministic row fingerprints, not a substitute for a committed, pair-by-pair comparison report over every field available in each family. The fingerprint is non-cryptographic and is not a CAL certificate. The remaining family-specific properties, exact unit/field semantics, source-workbook identity, and provenance still require review.
 
 ### Existing W-family comparison
 
@@ -51,7 +62,7 @@ These comparisons are limited to W shapes. The two repositories may derive from 
 
 ## Important limitations
 
-1. The all-family field-level comparison has **not** been run.
+1. The all-family identifier and ten-common-field fingerprint screening has been run; a full pair-by-pair comparison of every family-specific property has **not** been run.
 2. The inspected `steel-design` CSV files are in US customary units; a metric catalog interface still needs to be specified or sourced.
 3. Property fields vary by family. The adapter must preserve optionality and must not fill missing fields with guessed values.
 4. The upstream project states Python 3.13 or newer is required.

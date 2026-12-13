@@ -37,11 +37,11 @@ class AiscShapesAdapterTests(unittest.TestCase):
         row[84 + 3] = "–"
         sheet.append(row)
         readme = workbook.create_sheet("Readme")
-        readme.append(["Column in Database", "Variable", "Description"])
-        readme.append(["E (CI)", "P0", "Test property, lb/ft (kg/m)"])
-        readme.append(["F (CJ)", "P1", "Test property, in. (mm)"])
+        readme.append([None, "Column in Database", "Variable", "Description"])
+        readme.append([None, "E (CI)", "P0", "Test property, lb/ft (kg/m)"])
+        readme.append([None, "F (CJ)", "P1", "Test property, in. (mm)"])
         for i in range(2, 80):
-            readme.append([f"{i+5}", f"P{i}", f"Test property {i}"])
+            readme.append([None, f"{i+5}", f"P{i}", f"Test property {i}"])
         workbook.save(path)
 
     def test_extracts_paired_units_and_nulls(self):

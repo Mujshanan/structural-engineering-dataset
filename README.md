@@ -37,7 +37,7 @@ The repository follows a strict four-layer format architecture:
 - **CSV + Markdown:** tabular data and documentation.
 - **Typst:** report presentation, including calculation sheets and design reports.
 
-See [the detailed format and interchange policy](docs/architecture/format-policy.md). Exported artifacts are derived from canonical records; engineering logic is not duplicated in drawings or reports.
+See [the detailed format and interchange policy](docs/architecture/format-policy.md). Generated and exchanged files use [artifact manifests](docs/architecture/artifact-manifests.md) validated against [the artifact manifest schema](schemas/artifact-manifest.schema.json). Exported artifacts are derived from canonical records; engineering logic is not duplicated in drawings or reports.
 
 ## Core principles
 

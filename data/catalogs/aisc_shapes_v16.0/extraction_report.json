@@ -1,0 +1,57 @@
+{
+  "dataset_id": "AISC-SHAPES-DB-16.0",
+  "extraction_scope": "W-shapes, imperial export",
+  "status": "EXTRACTED_UNVERIFIED",
+  "workbook": {
+    "filename": "Aisc-shapes-database-v16.0.xlsx",
+    "size_bytes": 2021544,
+    "sha256": "dda42e5044a2e1d9ba764c0dd28ba661033654f4ef88a7941aa784165d62e4c7",
+    "origin": "user-uploaded; download provenance not independently established"
+  },
+  "records": 289,
+  "source_columns_available": 166,
+  "checks": {
+    "unique_shape_labels": true,
+    "essential_property_missing_values": 0,
+    "manual_comparison": {
+      "manual": "AISC Steel Construction Manual, 16th Edition",
+      "table": "1-1",
+      "records": [
+        "W44×408",
+        "W44×368",
+        "W44×335",
+        "W44×290",
+        "W44×262",
+        "W44×230"
+      ],
+      "fields_per_record": 16,
+      "total_field_comparisons": 96,
+      "mismatches": 0
+    },
+    "zip_integrity": true
+  },
+  "exports": {
+    "imperial_csv": {
+      "filename": "aisc_w_shapes_v16_imperial.csv",
+      "size_bytes": 71848,
+      "sha256": "b03378a145f110f023ceac9704c47eb842f006dc0da1333cf6fccf3fe29cf661"
+    },
+    "imperial_json": {
+      "filename": "aisc_w_shapes_v16_imperial.json",
+      "sha256": "e8915155bdf566cc7eee914959396468b48e65dcde82a347ff32f166d0c2f94d"
+    },
+    "validation_report": {
+      "filename": "validation_report.json",
+      "sha256": "8915aae97b2adb7f013ad6fe17d2a46449e1e7267aafa2bc339bd1441fbdc077"
+    }
+  },
+  "not_yet_done": [
+    "full 289-record Manual comparison",
+    "independent recomputation",
+    "reproducible extraction script",
+    "complete unit/dimensional tests",
+    "licensing and redistribution assessment"
+  ],
+  "production_eligible": false,
+  "note": "The CSV and JSON exports are generated artifacts but are not committed to this repository in this change."
+}

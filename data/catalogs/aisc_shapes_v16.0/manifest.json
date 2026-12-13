@@ -1,0 +1,73 @@
+{
+  "dataset_id": "AISC-SHAPES-DB-16.0",
+  "dataset_name": "AISC Shapes Database v16.0",
+  "publisher": "American Institute of Steel Construction (AISC)",
+  "edition": "16.0",
+  "source": {
+    "official_landing_page": "https://www.aisc.org/aisc/publications/steel-construction-manual/shapes-database-v160/",
+    "expected_format": "Excel workbook (.xlsx)",
+    "description": "Section dimensions and properties associated with the AISC Steel Construction Manual, 16th Edition."
+  },
+  "acquisition": {
+    "status": "OFFICIAL_SOURCE_IDENTIFIED_ACQUISITION_PENDING",
+    "acquired": false,
+    "acquired_from": null,
+    "acquired_at_utc": null,
+    "filename": null,
+    "size_bytes": null,
+    "sha256": null,
+    "notes": "The official AISC landing page has been identified. The workbook bytes have not yet been acquired in this repository. No checksum or worksheet mapping is asserted."
+  },
+  "data_status": {
+    "extracted": false,
+    "units_preserved": false,
+    "independent_spot_checks_complete": false,
+    "production_eligible": false,
+    "status": "NOT_YET_VERIFIED"
+  },
+  "planned_extraction": {
+    "unit_systems": ["US customary", "SI"],
+    "target_shape_for_initial_regression": "W18X50",
+    "required_checks": [
+      "Inspect workbook sheets, headers, units, and release metadata.",
+      "Extract W18X50 dimensions and section properties without manual transcription.",
+      "Preserve source values and units exactly; record normalized values separately.",
+      "Independently compare selected values against the AISC Manual 16th Edition and an independently implemented property check where applicable.",
+      "Recompute the SHA-256 from the acquired workbook bytes and bind all extracts to that hash.",
+      "Add regression tests for missing, duplicate, malformed, and unit-mismatched records."
+    ]
+  },
+  "related_design_references": {
+    "governing_specification": "ANSI/AISC 360-22",
+    "official_specification_page": "https://www.aisc.org/aisc/publications/current-standards/aisc-360/",
+    "errata_register_page": "https://www.aisc.org/aisc/publications/revisions-and-errata/",
+    "historical_user_reference": {
+      "name": "AISC Steel Construction Manual, 14th Edition",
+      "role": "Historical supporting reference only; not the governing specification or catalog edition for the AISC 360-22 template.",
+      "property_equivalence_to_v16_0_verified": false
+    }
+  },
+  "licensing": {
+    "redistribution_status": "NOT_ASSESSED",
+    "notes": "Check AISC access and licensing terms before committing or redistributing the workbook. A public download page does not by itself establish redistribution permission."
+  },
+  "promotion_policy": {
+    "allowed_statuses": [
+      "OFFICIAL_SOURCE_IDENTIFIED_ACQUISITION_PENDING",
+      "ACQUIRED_UNHASHED",
+      "ACQUIRED_HASHED",
+      "EXTRACTED_UNVERIFIED",
+      "INDEPENDENTLY_CHECKED",
+      "APPROVED_FOR_DECLARED_SCOPE"
+    ],
+    "current_status": "OFFICIAL_SOURCE_IDENTIFIED_ACQUISITION_PENDING",
+    "promotion_requires": [
+      "Exact source workbook acquired through an authorized route.",
+      "Verified SHA-256 and file size.",
+      "Worksheet and column mapping documented.",
+      "Unit and extraction checks passing.",
+      "Independent spot checks passing.",
+      "License and redistribution conditions recorded."
+    ]
+  }
+}

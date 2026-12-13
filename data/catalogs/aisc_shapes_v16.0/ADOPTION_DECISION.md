@@ -58,6 +58,14 @@ These comparisons are limited to W shapes. The two repositories may derive from 
 5. A repository's MIT or Apache-2.0 software license does not automatically grant rights to redistribute AISC-derived data.
 6. The upstream data's exact source-workbook byte identity has not been established against the privately held workbook.
 
+## Local workbook adapter status
+
+A repository-owned Python adapter now reads the v16.0 workbook's paired US customary and metric property blocks, preserves the source field names and Readme definitions, and writes local JSON/CSV outputs plus a hash manifest. It does not convert units or publish the extracted catalog.
+
+The locally supplied workbook inspected for this work has SHA-256 `dda42e5044a2e1d9ba764c0dd28ba661033654f4ef88a7941aa784165d62e4c7`. Its worksheet audit found 2,299 identified records, 80 property fields, complete Readme descriptions for all 80 properties, unique EDI identifiers, and the expected 166-column layout. The family counts match the inventory above.
+
+This is an ingestion and reproducibility milestone only. It does not resolve redistribution rights, prove every source value correct, or promote the catalog to production. The adapter's committed automated tests use a synthetic workbook; the locally supplied source workbook was independently audited for layout, identifiers, family counts and property-definition coverage.
+
 ## Target architecture
 
 ```text

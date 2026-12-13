@@ -26,7 +26,10 @@
     "status": "NOT_YET_VERIFIED"
   },
   "planned_extraction": {
-    "unit_systems": ["US customary", "SI"],
+    "unit_systems": [
+      "US customary",
+      "SI"
+    ],
     "target_shape_for_initial_regression": "W18X50",
     "required_checks": [
       "Inspect workbook sheets, headers, units, and release metadata.",
@@ -69,5 +72,36 @@
       "Independent spot checks passing.",
       "License and redistribution conditions recorded."
     ]
-  }
+  },
+  "related_discovery_candidates": [
+    {
+      "repository": "tmgerard/Steel-Shapes-Excel",
+      "repository_url": "https://github.com/tmgerard/Steel-Shapes-Excel",
+      "default_branch": "master",
+      "observed_contents": [
+        "data/aisc-shapes-database-v15.0.csv",
+        "data/aisc-shapes-database-v15.0.xlsx",
+        "data/aisc-shapes-database-v15.0h.xlsx",
+        "data/material-properties-database.csv",
+        "data/material-properties-database.xlsx",
+        "SteelShapes.xlsm",
+        "VBA source modules and unit-test modules"
+      ],
+      "repository_purpose": "VBA library for rolled steel shapes and built-up sections; README states its AISC shapes data is for the 15th edition.",
+      "assessment": "Useful as a historical v15.0 discovery/reference candidate and as an example of a VBA object model for rolled and built-up sections. It is not the required v16.0 catalog and is not a governing source for AISC 360-22.",
+      "trust_status": "THIRD_PARTY_CANDIDATE_NOT_VERIFIED",
+      "provenance": {
+        "repository_tree_commit": "219fde152b18c69d500772f26816b6ce0496e0bd",
+        "csv_v15_git_blob_sha": "79821fe131c33995c21e20c1e3d08ffde4b83de8",
+        "xlsx_v15_git_blob_sha": "0a9b2e087ae65b1a2ed51080952fac031cc26cfa",
+        "note": "These are Git object identifiers, not SHA-256 checksums of downloaded file bytes. No byte-level checksum or independent validation has been performed."
+      },
+      "licensing": "No repository LICENSE file was present in the inspected repository tree. Do not assume the embedded AISC data or workbook may be redistributed or reused; assess AISC terms and repository rights separately.",
+      "intended_use": [
+        "Historical comparison only after extracting and validating v15.0 records.",
+        "Review software architecture and tests for shape-object and built-up-section handling.",
+        "Do not import its data into the v16.0 production catalog."
+      ]
+    }
+  ]
 }

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "element_template spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "design_method",
+    "design_scope",
+    "assumptions",
+    "exclusions"
+  ],
+  "properties": {
+    "design_method": {
+      "type": "string"
+    },
+    "design_scope": {
+      "type": "string"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

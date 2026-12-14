@@ -149,3 +149,14 @@ This evidence is now reflected in the canonical tracking manifest. It supersedes
 The W-only extraction is retained as a reproducible reference-validation exercise, not as a competing canonical catalog. The workbook and generated JSON remain private/local. Redistribution and derivative-data rights remain unresolved. The current state is `EXTRACTED_UNVERIFIED`, not `INDEPENDENTLY_CHECKED` or `APPROVED_FOR_DECLARED_SCOPE`.
 
 The separate upstream `steel-design` candidate remains the preferred integration direction. Its W-shape comparison evidence and the W-only extraction evidence are not independent proof of AISC data rights or engineering correctness. Full all-family field-level comparison, independent property checks and licensing review remain open acceptance gates.
+
+
+### Full workbook-to-extracted-catalog reconciliation (14 Dec 2026)
+
+The user-provided workbook was materialized from the Library and its bytes were independently re-hashed during this run. The computed SHA-256 matches the value recorded above: `dda42e5044a2e1d9ba764c0dd28ba661033654f4ef88a7941aa784165d62e4c7`.
+
+A full reconciliation was run between that workbook and the local extracted `aisc-shapes-v16.0.json` snapshot. It matched all 2,299 records across all 13 families, all 80 paired US-customary and metric property fields, and the family/type, manual-label and special-note metadata. This produced 367,840 unit/property comparisons: 119,076 exact numeric matches and 248,764 null-to-null matches, with zero numeric, null, text or metadata mismatches; no missing or extra identifiers were found. Numeric values were compared using exact Decimal equality.
+
+The machine-readable report is `reports/aisc-v16.0/workbook-catalog-reconciliation.json`.
+
+**Interpretation:** this verifies that the local extracted JSON snapshot faithfully represents the user-provided workbook for the checked fields. It is a source-to-extraction reconciliation, not an independent comparison against another catalog, independent property recomputation, engineering validation, proof of official acquisition provenance, or redistribution permission. The separate all-field comparison against the pinned `steel-design` CSV snapshot remains unexecuted and is still an acceptance gate. The catalog remains `EXTRACTED_UNVERIFIED`; engineering approval and CAL disposition remain `NOT_ASSESSED`.

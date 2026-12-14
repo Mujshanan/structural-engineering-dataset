@@ -138,3 +138,14 @@ Until these checks pass, the catalog status remains **CANDIDATE / ABSTAIN FOR PR
 ## Existing W-shape extraction work
 
 The W-only extraction and \`WGo\` correction remain useful as a reference validation exercise. They should not be expanded into a second complete catalog unless the upstream candidate fails a documented requirement or licensing/availability makes an alternative necessary.
+
+
+## Reconciled user-provided workbook evidence (PR #2)
+
+PR #2 (`data/aisc-w-shapes-v16-extraction`) records a user-provided workbook named `Aisc-shapes-database-v16.0.xlsx`, size 2,021,544 bytes, with reported SHA-256 `dda42e5044a2e1d9ba764c0dd28ba661033654f4ef88a7941aa784165d62e4c7`. The extraction report records 289 imperial W-shape records, 84 retained fields including `WGo`, and the associated checks described in the catalog manifest.
+
+This evidence is now reflected in the canonical tracking manifest. It supersedes the old statement that no workbook bytes had been acquired, but it does **not** establish official download provenance: the workbook was user-provided and its original download source was not independently established. The hash is reported as recomputed from the uploaded bytes and checked by the extraction script; this PR has not independently re-hashed the private workbook bytes.
+
+The W-only extraction is retained as a reproducible reference-validation exercise, not as a competing canonical catalog. The workbook and generated JSON remain private/local. Redistribution and derivative-data rights remain unresolved. The current state is `EXTRACTED_UNVERIFIED`, not `INDEPENDENTLY_CHECKED` or `APPROVED_FOR_DECLARED_SCOPE`.
+
+The separate upstream `steel-design` candidate remains the preferred integration direction. Its W-shape comparison evidence and the W-only extraction evidence are not independent proof of AISC data rights or engineering correctness. Full all-family field-level comparison, independent property checks and licensing review remain open acceptance gates.

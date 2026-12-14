@@ -1,0 +1,67 @@
+{
+  "report_version": "1.0.0",
+  "report_type": "source-workbook-to-extracted-catalog-reconciliation",
+  "result": "MATCH",
+  "comparison_scope": "All populated rows and all 80 property fields in both US customary and metric workbook blocks, plus section identifiers, family/type, manual labels, and special-note flags.",
+  "source_workbook": {
+    "filename": "Aisc-shapes-database-v16.0.xlsx",
+    "size_bytes": 2021544,
+    "sha256": "dda42e5044a2e1d9ba764c0dd28ba661033654f4ef88a7941aa784165d62e4c7",
+    "provenance": "User-provided Library file; original official-download provenance not independently established."
+  },
+  "extracted_catalog_snapshot": {
+    "filename": "aisc-shapes-v16.0.json",
+    "sha256": "775c37ac0cbbe35a7ccf22715b28f2f8fcf084f0e6ca6660d19e172e62bd3082",
+    "note": "Local Library snapshot used for this reconciliation; this hash identifies the tested bytes, not a repository-pinned or approved catalog."
+  },
+  "counts": {
+    "workbook_rows": 2299,
+    "catalog_records": 2299,
+    "matched_records": 2299,
+    "workbook_records_missing_from_catalog": 0,
+    "catalog_records_extra_vs_workbook": 0,
+    "families": 13,
+    "property_fields": 80,
+    "unit_values_compared": 367840,
+    "numeric_equal": 119076,
+    "null_equal": 248764,
+    "numeric_mismatches": 0,
+    "null_mismatches": 0,
+    "nonnumeric_or_text_property_mismatches": 0,
+    "metadata_mismatches": 0
+  },
+  "family_counts": {
+    "2L": 639,
+    "C": 32,
+    "HP": 22,
+    "HSS": 714,
+    "L": 137,
+    "M": 16,
+    "MC": 40,
+    "MT": 14,
+    "PIPE": 51,
+    "S": 28,
+    "ST": 28,
+    "W": 289,
+    "WT": 289
+  },
+  "method": {
+    "record_key": "EDI_Std_Nomenclature / section_id",
+    "numeric_comparison": "Exact Decimal equality; no tolerance applied.",
+    "null_comparison": "Blank cells and source dash markers normalized to null; null-vs-value differences counted.",
+    "property_blocks": "Workbook columns 5-84 (US customary) and 87-166 (metric), paired by header.",
+    "metadata_checked": [
+      "Type vs shape_type",
+      "AISC_Manual_Label vs manual_label",
+      "T_F vs special_note_flag"
+    ]
+  },
+  "limitations": [
+    "This is a reconciliation of the user-provided workbook against the extracted JSON snapshot derived from that workbook; it is not an independent source comparison.",
+    "It does not establish official AISC acquisition provenance, redistribution rights, correctness of engineering formulas, or independent recomputation of section properties.",
+    "The separate pinned steel-design upstream comparison has not been executed in this run."
+  ],
+  "engineering_approval": "NOT_ASSESSED",
+  "cal_disposition": "NOT_ASSESSED",
+  "production_eligibility": false
+}

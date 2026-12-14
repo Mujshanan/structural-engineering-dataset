@@ -6,7 +6,7 @@ The canonical format policy is defined in [format-policy.md](format-policy.md): 
 
 The repository is a versioned library of reusable structural-engineering knowledge and workflows. It is not merely a folder of calculation scripts or a mirrored data catalog.
 
-The common contract is `schemas/library-entry.schema.json`. Every published library item receives a stable `entry_id`, an independent semantic version, an explicit lifecycle status, typed interfaces, pinned relationships and provenance.
+The common contract is `schemas/library-entry.schema.json`. Every library item receives a stable `entry_id`, an independent semantic version, an explicit lifecycle status, typed interfaces, pinned relationships and provenance. The common envelope is supplemented by one strict type-specific schema under `schemas/library-entry-types/`; `spec` is not an unrestricted extension point.
 
 ## Entry types
 
@@ -60,8 +60,8 @@ CAL evidence is an execution result, not an engineering library entry that can b
 4. Workflows orchestrate entries but do not silently change their engineering assumptions.
 5. Deliverable templates consume typed outputs from calculations or workflows. They must not become a second source of engineering calculations.
 6. Benchmarks identify the exact template and version under test, plus the reference basis and tolerances.
-7. Every relationship is pinned to a version. Floating dependencies are unsuitable for reproducible engineering execution.
-8. Missing, incompatible or unverified dependencies result in an explicit abstention rather than an inferred substitution.
+7. Every relationship is pinned to a version. Floating dependencies are unsuitable for reproducible engineering execution. Draft entries may mark an unresolved relationship `resolution: planned`; that is a warning, not a usable dependency.
+8. Reviewed and validated entries must resolve every required dependency to the exact version and expected entry type. Missing, incompatible, deprecated or withdrawn required dependencies block promotion and execution.
 
 ## Lifecycle and trust
 
@@ -69,8 +69,8 @@ The common lifecycle is:
 
 - `draft`: initial contract or implementation; not suitable for engineering reliance.
 - `experimental`: executable or testable but incomplete.
-- `reviewed`: reviewed for scope and implementation; not automatically validated.
-- `validated`: required tests and documented benchmarks passed for the declared scope.
+- `reviewed`: requires a review record identifying reviewer, date and scope; not automatically validated.
+- `validated`: requires a review record, non-empty test and benchmark references, an identified independent check, hash-bound evidence for tests/benchmarks/independent check/CAL run, and CAL disposition `PASS` for the exact declared scope.
 - `deprecated`: retained for traceability but not recommended for new projects.
 - `withdrawn`: must not be selected for execution.
 
@@ -102,3 +102,8 @@ The first complete slice should be a steel W-beam design:
 8. CAL evidence bound to exact versions and hashes.
 
 Do not mark this slice validated until its declared engineering scope, code basis, source data, independent checks and regression tests are complete.
+
+
+## Provenance contract
+
+Every entry identifies its source title and explicit license/redistribution status. Non-original sources additionally identify publisher, source locator, retrieval timestamp, and at least one immutable source identifier (SHA-256, exact commit, or edition/revision). A repository-authored entry is not a claim that external source data is licensed for redistribution. Unknown or pending rights remain explicit and block use where the consuming workflow requires cleared rights.

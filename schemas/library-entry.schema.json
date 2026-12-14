@@ -15,7 +15,8 @@
     "summary",
     "interfaces",
     "relationships",
-    "provenance"
+    "provenance",
+    "spec"
   ],
   "properties": {
     "schema_version": {
@@ -65,50 +66,84 @@
     },
     "discipline": {
       "type": "string",
-      "enum": ["concrete", "steel", "foundation", "composite", "general", "geotechnical", "multi_discipline"]
+      "enum": [
+        "concrete",
+        "steel",
+        "foundation",
+        "composite",
+        "general",
+        "geotechnical",
+        "multi_discipline"
+      ]
     },
     "tags": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "uniqueItems": true
     },
     "interfaces": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["inputs", "outputs"],
+      "required": [
+        "inputs",
+        "outputs"
+      ],
       "properties": {
         "inputs": {
           "type": "array",
-          "items": { "$ref": "#/$defs/interfaceField" }
+          "items": {
+            "$ref": "#/$defs/interfaceField"
+          }
         },
         "outputs": {
           "type": "array",
-          "items": { "$ref": "#/$defs/interfaceField" }
+          "items": {
+            "$ref": "#/$defs/interfaceField"
+          }
         },
         "units_systems": {
           "type": "array",
-          "items": { "type": "string", "enum": ["SI", "US_customary", "explicit_per_field"] },
+          "items": {
+            "type": "string",
+            "enum": [
+              "SI",
+              "US_customary",
+              "explicit_per_field"
+            ]
+          },
           "uniqueItems": true
         }
       }
     },
     "relationships": {
       "type": "array",
-      "items": { "$ref": "#/$defs/relationship" }
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
     },
     "code_references": {
       "type": "array",
-      "items": { "$ref": "#/$defs/codeCitation" }
+      "items": {
+        "$ref": "#/$defs/codeCitation"
+      }
     },
     "implementation": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "language": { "type": "string" },
-        "entrypoint": { "type": "string" },
+        "language": {
+          "type": "string"
+        },
+        "entrypoint": {
+          "type": "string"
+        },
         "runtime_dependencies": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "source_hash": {
           "type": "string",
@@ -120,7 +155,15 @@
       "type": "array",
       "items": {
         "type": "string",
-        "enum": ["boq", "calculation_sheet", "drawing", "report", "schedule", "specification", "model"]
+        "enum": [
+          "boq",
+          "calculation_sheet",
+          "drawing",
+          "report",
+          "schedule",
+          "specification",
+          "model"
+        ]
       },
       "uniqueItems": true
     },
@@ -128,59 +171,228 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "benchmark_ids": { "type": "array", "items": { "type": "string" } },
-        "test_paths": { "type": "array", "items": { "type": "string" } },
-        "independent_check": { "type": "string" },
-        "cal_disposition": { "type": "string", "enum": ["PASS", "FAIL", "ABSTAIN", "NOT_ASSESSED"] }
+        "benchmark_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "test_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "independent_check": {
+          "type": "string"
+        },
+        "cal_disposition": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "ABSTAIN",
+            "NOT_ASSESSED"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "artifact",
+              "sha256"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "test_report",
+                  "benchmark_report",
+                  "independent_check",
+                  "cal_run",
+                  "review_record"
+                ]
+              },
+              "artifact": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
       }
     },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["origin_type"],
+      "required": [
+        "origin_type",
+        "source_title",
+        "license_status",
+        "redistribution_status"
+      ],
       "properties": {
         "origin_type": {
           "type": "string",
-          "enum": ["original", "standard", "manual", "upstream_repository", "manufacturer", "project_example", "derived"]
+          "enum": [
+            "original",
+            "standard",
+            "manual",
+            "upstream_repository",
+            "manufacturer",
+            "project_example",
+            "derived"
+          ]
         },
-        "publisher": { "type": "string" },
-        "source_title": { "type": "string" },
-        "source_url": { "type": "string", "format": "uri" },
-        "edition_or_revision": { "type": "string" },
-        "source_commit": { "type": "string" },
-        "source_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "license": { "type": "string" },
-        "access_restrictions": { "type": "string" },
-        "notes": { "type": "string" }
+        "publisher": {
+          "type": "string"
+        },
+        "source_title": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "edition_or_revision": {
+          "type": "string"
+        },
+        "source_commit": {
+          "type": "string"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "license": {
+          "type": "string"
+        },
+        "access_restrictions": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "license_status": {
+          "type": "string",
+          "enum": [
+            "repository_authored",
+            "identified",
+            "pending_review",
+            "cleared",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "redistribution_status": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "permitted",
+            "permission_required",
+            "prohibited",
+            "pending_review",
+            "unknown"
+          ]
+        }
       }
     },
     "spec": {
       "type": "object",
       "description": "Entry-type-specific configuration. A dedicated schema may constrain this object in a later schema version."
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "reviewed_at",
+        "scope"
+      ],
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_record": {
+          "type": "string"
+        }
+      }
     }
   },
   "$defs": {
     "interfaceField": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "data_type", "required"],
+      "required": [
+        "name",
+        "data_type",
+        "required"
+      ],
       "properties": {
-        "name": { "type": "string" },
+        "name": {
+          "type": "string"
+        },
         "data_type": {
           "type": "string",
-          "enum": ["number", "integer", "string", "boolean", "object", "array", "reference"]
+          "enum": [
+            "number",
+            "integer",
+            "string",
+            "boolean",
+            "object",
+            "array",
+            "reference"
+          ]
         },
-        "required": { "type": "boolean" },
-        "unit": { "type": "string" },
-        "description": { "type": "string" },
-        "constraints": { "type": "object" },
-        "schema_ref": { "type": "string" }
+        "required": {
+          "type": "boolean"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "constraints": {
+          "type": "object"
+        },
+        "schema_ref": {
+          "type": "string"
+        }
       }
     },
     "relationship": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["relationship_type", "target_entry_id", "version"],
+      "required": [
+        "relationship_type",
+        "target_entry_id",
+        "version"
+      ],
       "properties": {
         "relationship_type": {
           "type": "string",
@@ -196,22 +408,54 @@
             "supersedes"
           ]
         },
-        "target_entry_id": { "type": "string" },
-        "version": { "type": "string" },
-        "required": { "type": "boolean", "default": true },
-        "purpose": { "type": "string" }
+        "target_entry_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean",
+          "default": true
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "string",
+          "enum": [
+            "resolved",
+            "planned"
+          ]
+        }
       }
     },
     "codeCitation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["reference_entry_id", "edition", "locator", "usage"],
+      "required": [
+        "reference_entry_id",
+        "edition",
+        "locator",
+        "usage"
+      ],
       "properties": {
-        "reference_entry_id": { "type": "string" },
-        "edition": { "type": "string" },
-        "locator": { "type": "string", "description": "Clause, section, table, figure or equation identifier; do not reproduce protected text." },
-        "usage": { "type": "string" },
-        "applicability": { "type": "string" }
+        "reference_entry_id": {
+          "type": "string"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string",
+          "description": "Clause, section, table, figure or equation identifier; do not reproduce protected text."
+        },
+        "usage": {
+          "type": "string"
+        },
+        "applicability": {
+          "type": "string"
+        }
       }
     }
   }

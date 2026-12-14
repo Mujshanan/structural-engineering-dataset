@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "code_reference spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "standard_id",
+    "edition",
+    "publisher",
+    "locators"
+  ],
+  "properties": {
+    "standard_id": {
+      "type": "string"
+    },
+    "edition": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "locators": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "access_note": {
+      "type": "string"
+    }
+  }
+}

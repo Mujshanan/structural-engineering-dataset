@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "benchmark spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reference_basis",
+    "expected_outputs",
+    "tolerances",
+    "independent_method"
+  ],
+  "properties": {
+    "reference_basis": {
+      "type": "string"
+    },
+    "expected_outputs": {
+      "type": "object"
+    },
+    "tolerances": {
+      "type": "object"
+    },
+    "independent_method": {
+      "type": "string"
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

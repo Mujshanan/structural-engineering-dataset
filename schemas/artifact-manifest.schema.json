@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Mujshanan/structural-engineering-dataset/blob/main/schemas/artifact-manifest.schema.json",
+  "title": "Engineering Artifact Manifest",
+  "description": "Provenance and transformation contract for generated or exchanged engineering files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "artifact_type", "format", "status", "sources", "producer", "provenance"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "artifact_id": { "type": "string", "minLength": 1 },
+    "artifact_type": {
+      "type": "string",
+      "enum": ["canonical_record", "bim_cad_exchange", "tabular_dataset", "documentation", "report_source", "rendered_report", "drawing"]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["JSON", "XML", "IFC", "DXF", "CSV", "Markdown", "Typst", "PDF"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "generated", "reviewed", "validated", "superseded", "withdrawn"]
+    },
+    "project_id": { "type": "string" },
+    "units": { "type": "string" },
+    "coordinate_reference": { "type": "string" },
+    "schema_or_standard": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "source_version", "source_sha256", "role"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "source_version": { "type": "string" },
+          "source_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "role": { "type": "string", "enum": ["canonical_input", "engineering_result", "code_reference", "geometry", "quantity_data", "evidence", "report_content"] }
+        }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "tool_version", "template_id", "template_version"],
+      "properties": {
+        "tool": { "type": "string" },
+        "tool_version": { "type": "string" },
+        "template_id": { "type": "string" },
+        "template_version": { "type": "string" },
+        "configuration_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "transformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "direction": { "type": "string", "enum": ["import", "export", "render", "derive"] },
+        "source_application": { "type": "string" },
+        "target_application": { "type": "string" },
+        "mapping_version": { "type": "string" },
+        "losses_or_warnings": { "type": "array", "items": { "type": "string" } },
+        "round_trip_test": { "type": "string", "enum": ["not_run", "passed", "failed", "not_applicable"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "content_sha256"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "content_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "repository_commit": { "type": "string" },
+        "license": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_validation": { "type": "string", "enum": ["not_run", "passed", "failed"] },
+        "semantic_validation": { "type": "string", "enum": ["not_run", "passed", "failed", "abstained"] },
+        "cal_disposition": { "type": "string", "enum": ["NOT_ASSESSED", "PASS", "FAIL", "ABSTAIN"] },
+        "evidence_id": { "type": "string" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "format": { "const": "PDF" } }, "required": ["format"] },
+      "then": {
+        "properties": {
+          "artifact_type": { "const": "rendered_report" },
+          "sources": {
+            "contains": {
+              "properties": { "role": { "const": "report_content" } },
+              "required": ["role"]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "format": { "const": "Typst" } }, "required": ["format"] },
+      "then": { "properties": { "artifact_type": { "const": "report_source" } } }
+    }
+  ]
+}

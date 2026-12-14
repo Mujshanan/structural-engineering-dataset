@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "structure_template spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "structure_family",
+    "configuration_parameters",
+    "composition_policy",
+    "design_scope"
+  ],
+  "properties": {
+    "structure_family": {
+      "type": "string"
+    },
+    "configuration_parameters": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "composition_policy": {
+      "type": "string"
+    },
+    "design_scope": {
+      "type": "string"
+    }
+  }
+}

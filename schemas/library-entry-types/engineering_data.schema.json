@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "engineering_data spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_id",
+    "source_family",
+    "units_policy"
+  ],
+  "properties": {
+    "catalog_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units_policy": {
+      "type": "string",
+      "enum": [
+        "SI",
+        "US_customary",
+        "paired",
+        "explicit_per_field"
+      ]
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "property_set": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

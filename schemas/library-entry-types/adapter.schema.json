@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "adapter spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_system",
+    "mapping_version",
+    "unit_policy",
+    "failure_policy"
+  ],
+  "properties": {
+    "source_system": {
+      "type": "string"
+    },
+    "mapping_version": {
+      "type": "string"
+    },
+    "unit_policy": {
+      "type": "string"
+    },
+    "failure_policy": {
+      "type": "string"
+    },
+    "supported_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Mujshanan/structural-engineering-dataset/blob/main/schemas/section-catalog.schema.json",
+  "title": "Normalized Section Catalog",
+  "description": "Adapter output contract preserving source identifiers and paired US customary/metric properties.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "catalog_id", "edition", "source", "units", "property_names", "property_definitions", "record_count", "family_counts", "records"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "catalog_id": { "type": "string", "const": "aisc.shapes.v16.0" },
+    "edition": { "type": "string", "const": "AISC Shapes Database v16.0" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filename", "sha256", "worksheet", "worksheet_columns", "us_customary_column_range", "metric_column_range"],
+      "properties": {
+        "filename": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "worksheet": { "type": "string", "const": "Database v16.0" },
+        "worksheet_columns": { "type": "integer", "const": 166 },
+        "us_customary_column_range": { "type": "string", "const": "A:CF" },
+        "metric_column_range": { "type": "string", "const": "CG:FJ" }
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["us_customary", "metric"],
+      "properties": {
+        "us_customary": { "type": "string" },
+        "metric": { "type": "string" }
+      }
+    },
+    "property_names": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "property_definitions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^.+$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_description", "us_customary_source_column", "metric_source_column", "unit_handling"],
+          "properties": {
+            "source_description": { "type": "string", "minLength": 1 },
+            "us_customary_source_column": { "type": "string", "pattern": "^[A-Z]{1,2}$" },
+            "metric_source_column": { "type": "string", "pattern": "^[A-Z]{1,2}$" },
+            "unit_handling": { "type": "string" }
+          }
+        }
+      }
+    },
+    "record_count": { "type": "integer", "minimum": 0 },
+    "family_counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "skipped_blank_rows": { "type": "integer", "minimum": 0 },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["shape_type", "section_id", "manual_label", "special_note_flag", "properties"],
+        "properties": {
+          "shape_type": { "type": "string", "minLength": 1 },
+          "section_id": { "type": "string", "minLength": 1 },
+          "manual_label": { "type": "string", "minLength": 1 },
+          "special_note_flag": { "type": ["string", "null"], "enum": ["T", "F", null], "description": "Null represents the source en-dash marker where the AISC Boolean flag is not applicable." },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["us_customary", "metric"],
+              "properties": {
+                "us_customary": { "type": ["number", "string", "null"] },
+                "metric": { "type": ["number", "string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,38 +6,74 @@
   "source": {
     "official_landing_page": "https://www.aisc.org/aisc/publications/steel-construction-manual/shapes-database-v160/",
     "expected_format": "Excel workbook (.xlsx)",
-    "description": "Section dimensions and properties associated with the AISC Steel Construction Manual, 16th Edition."
+    "description": "Section dimensions and properties associated with the AISC Steel Construction Manual, 16th Edition.",
+    "canonical_artifact": "Original AISC Shapes Database v16.0 Excel workbook",
+    "repository_policy": "Workbook and generated AISC-derived exports are not committed to this public repository pending written clarification of redistribution and derivative-data rights. Retain authorized source bytes in private/local storage."
   },
   "acquisition": {
-    "status": "OFFICIAL_SOURCE_IDENTIFIED_ACQUISITION_PENDING",
-    "acquired": false,
-    "acquired_from": null,
+    "status": "USER_PROVIDED_FILE_HASHED",
+    "acquired": true,
+    "acquired_from": "User-uploaded workbook in ChatGPT conversation; original download provenance not independently established",
     "acquired_at_utc": null,
-    "filename": null,
-    "size_bytes": null,
-    "sha256": null,
-    "notes": "The official AISC landing page has been identified. The workbook bytes have not yet been acquired in this repository. No checksum or worksheet mapping is asserted."
+    "filename": "Aisc-shapes-database-v16.0.xlsx",
+    "size_bytes": 2021544,
+    "sha256": "dda42e5044a2e1d9ba764c0dd28ba661033654f4ef88a7941aa784165d62e4c7",
+    "hash_status": "Reported as recomputed from the exact user-provided workbook bytes and checked by the extraction script. Repository-side independent re-hash of the private workbook has not been performed in this PR.",
+    "notes": "This is a user-provided source artifact with a recorded byte hash, not proof of official AISC download origin or authorized acquisition. The workbook is not committed to this repository."
   },
   "data_status": {
-    "extracted": false,
-    "units_preserved": false,
+    "extracted": true,
+    "units_preserved": true,
     "independent_spot_checks_complete": false,
     "production_eligible": false,
-    "status": "NOT_YET_VERIFIED"
+    "status": "EXTRACTED_UNVERIFIED",
+    "shape_family": "W",
+    "record_count": 289,
+    "source_columns_available": 166,
+    "imperial_fields_retained": 84,
+    "extraction_scope": "Imperial W-shape block only; not the complete 2,299-record all-family catalog.",
+    "export": {
+      "policy": "Generated JSON/CSV remains private/local pending written redistribution clarification; no public canonical export is committed.",
+      "reader": "PR #2 extraction script verifies the pinned SHA-256, checks the Database v16.0 worksheet/header contract, extracts 289 unique W records and includes WGo from source column 84; source dash markers are represented as null."
+    },
+    "reported_checks": [
+      "289 W-shape records extracted; identifiers unique.",
+      "84 imperial source fields retained, including WGo.",
+      "73 numeric WGo values and 216 source dash markers mapped to null.",
+      "Prior 83 fields preserved across all 289 records with zero reported mismatches against the previous export.",
+      "Six W44 shapes compared with AISC Manual 16th Edition Table 1-1: 96 field comparisons, zero reported mismatches; historical comparison, not rerun by the WGo correction.",
+      "Two workbook-backed regression tests reported passing when run against the private workbook."
+    ],
+    "checks_not_completed": [
+      "Full 289-record comparison against all corresponding AISC Manual tables.",
+      "Independent recomputation of section properties.",
+      "Full dimensional-analysis and SI/US unit validation.",
+      "Broader malformed-input and schema-drift tests.",
+      "Written license and redistribution clarification."
+    ]
   },
   "planned_extraction": {
     "unit_systems": [
       "US customary",
       "SI"
     ],
-    "target_shape_for_initial_regression": "W18X50",
-    "required_checks": [
-      "Inspect workbook sheets, headers, units, and release metadata.",
-      "Extract W18X50 dimensions and section properties without manual transcription.",
-      "Preserve source values and units exactly; record normalized values separately.",
-      "Independently compare selected values against the AISC Manual 16th Edition and an independently implemented property check where applicable.",
-      "Recompute the SHA-256 from the acquired workbook bytes and bind all extracts to that hash.",
-      "Add regression tests for missing, duplicate, malformed, and unit-mismatched records."
+    "completed_scope": "W-shape imperial extraction only; the separate upstream adapter work covers a broader family inventory but all-family field comparison is still pending.",
+    "initial_regression_records": [
+      "W44X408",
+      "W44X368",
+      "W44X335",
+      "W44X290",
+      "W44X262",
+      "W44X230"
+    ],
+    "required_next_checks": [
+      "Obtain written AISC clarification for workbook and extracted-data redistribution, open-source use and commercial Tessera use.",
+      "Independently re-hash the exact private workbook bytes in a controlled run and retain the hash-bound report.",
+      "Reproduce all 289 W-shape records from the pinned workbook.",
+      "Expand automated tests for malformed workbooks, changed headers, duplicates and unit mismatches.",
+      "Reproduce and extend independent W-shape comparisons; independently recompute selected geometric properties.",
+      "Run the all-family field-level comparison against the pinned upstream CSV snapshot using an authorized reference workbook; preserve detailed report and input hashes in approved private evidence storage.",
+      "Keep workbook and generated CSV/JSON private/local unless redistribution permission is confirmed."
     ]
   },
   "related_design_references": {
@@ -51,26 +87,27 @@
     }
   },
   "licensing": {
-    "redistribution_status": "NOT_ASSESSED",
-    "notes": "Check AISC access and licensing terms before committing or redistributing the workbook. A public download page does not by itself establish redistribution permission."
+    "redistribution_status": "WRITTEN_CLARIFICATION_REQUIRED",
+    "notes": "Neither a user-provided workbook nor a public AISC landing page establishes authorized acquisition or redistribution rights. Written clarification is still required for workbook access, derivative section-property data, open-source publication and commercial Tessera use. Keep workbook and generated exports private/local."
   },
   "promotion_policy": {
     "allowed_statuses": [
       "OFFICIAL_SOURCE_IDENTIFIED_ACQUISITION_PENDING",
-      "ACQUIRED_UNHASHED",
-      "ACQUIRED_HASHED",
+      "USER_PROVIDED_FILE_HASHED",
+      "ACQUIRED_HASHED_OFFICIAL_PROVENANCE_UNVERIFIED",
       "EXTRACTED_UNVERIFIED",
       "INDEPENDENTLY_CHECKED",
       "APPROVED_FOR_DECLARED_SCOPE"
     ],
-    "current_status": "OFFICIAL_SOURCE_IDENTIFIED_ACQUISITION_PENDING",
+    "current_status": "EXTRACTED_UNVERIFIED",
     "promotion_requires": [
-      "Exact source workbook acquired through an authorized route.",
-      "Verified SHA-256 and file size.",
-      "Worksheet and column mapping documented.",
-      "Unit and extraction checks passing.",
-      "Independent spot checks passing.",
-      "License and redistribution conditions recorded."
+      "Official source/acquisition provenance independently established; user-uploaded file status alone is insufficient.",
+      "Exact workbook bytes independently re-hashed and file size recorded.",
+      "Worksheet, header and column mapping documented.",
+      "Declared extraction scope reproduced with unit/schema checks passing.",
+      "Independent comparisons and property checks passing for the declared scope.",
+      "Written licensing and redistribution conditions recorded.",
+      "CAL evidence bound to exact workbook, extraction code, output and comparison-report hashes."
     ]
   },
   "related_discovery_candidates": [

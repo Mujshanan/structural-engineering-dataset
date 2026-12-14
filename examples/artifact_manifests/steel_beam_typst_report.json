@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "report.steel-beam.example.typst",
+  "artifact_type": "report_source",
+  "format": "Typst",
+  "status": "draft",
+  "project_id": "example-project",
+  "units": "SI",
+  "sources": [
+    {
+      "source_id": "element.steel.beam.aisc360",
+      "source_version": "0.1.0",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "role": "engineering_result"
+    },
+    {
+      "source_id": "code.aisc.360-22",
+      "source_version": "0.1.0",
+      "source_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "role": "code_reference"
+    }
+  ],
+  "producer": {
+    "tool": "Typst",
+    "tool_version": "0.13.x",
+    "template_id": "deliverable.calculation-sheet.generic",
+    "template_version": "0.1.0"
+  },
+  "transformation": {
+    "direction": "render",
+    "losses_or_warnings": [],
+    "round_trip_test": "not_applicable"
+  },
+  "provenance": {
+    "created_at": "2026-12-13T00:00:00Z",
+    "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "notes": "Illustrative manifest only; placeholder hashes are not real content hashes."
+  },
+  "verification": {
+    "schema_validation": "not_run",
+    "semantic_validation": "not_run",
+    "cal_disposition": "NOT_ASSESSED"
+  }
+}

@@ -1,0 +1,4 @@
+# Locally generated engineering catalogs and extracted publisher data
+/generated/
+*.xlsx
+*.xls
